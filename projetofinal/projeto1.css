@@ -1,0 +1,259 @@
+/*palco onde tudo vai aparecer*/
+body {
+      margin: 0;/*remove todas as margens externas*/
+      padding: 0;/*remove espaçamentos internos*/
+      font-family: Arial, sans-serif;/*letras*/
+      background-image: url('capaprojeto1.png'); /* troque por o nome real da imagem */
+      background-size: cover;/*cobre toda pag*/
+      background-position: center;/*centraliza img*/
+      display: flex;/*organizaçao flexivel*/
+      justify-content: center;/*centro horizontal*/
+      align-items: center;/*centro vertica*/
+      height: 100vh;/*ocupa tudo que a tela tem*/
+    }
+/*img,texto e form*/
+.tela {
+  display: flex;/*display flex*/
+  gap: 40px;/*enpaço entre os itens*/
+  align-items: center;/*centraliza verticalmente*/
+  justify-content: flex-end;/*tudo grudado lado direito da caixa*/
+  height: 100vh;/*ocupa todo a altura da tela*/
+  padding-top: 70px;/*abaixa conteudo */
+    flex-wrap: wrap;  /*melhoara visual das telas menores*/
+  margin-top: -385px; /* sobe para cima ficando mais visivel */
+   padding-left: 50px; /* esse valor empurra tudo pro lado direito do formulário */
+}
+ 
+/*testoconectando*/
+.impacto {
+  display: flex;
+  flex-direction: column;/*os iten impilhado de cima para baixo*/
+  align-items: center;/*centralizado horizontalmente*/
+  justify-content: center;/*fica tudo no centro da caixa*/
+  color: white;/*texto claro sobre o fundo o fundo escuro*/
+  text-align: center;/*frase no centro*/
+  font-size: 30px;
+  font-style: italic;
+  line-height: 1.3;/*frase não fica encima da outra*/
+  margin-bottom: 20px;/*evita que enconte no que vem depois*/
+  padding-right: 140px; /* esse valor empurra tudo pro lado do formulário */
+  
+}
+
+/*img mão,decorando o texto,como parte da frase*/
+
+.impacto img {
+  width: 150px;/*tamanho da img*/
+  margin-top: 15px;/*fica afastada de outros elentos acima*/
+  display: block;/*não fica grudada tem seu proprio espaço*/
+filter:  brightness(0) invert(1);/*img vira adesivo sobre fundo escuro*/
+}
+.aba-cadastro {
+  position: relative; /* define o contexto para posicionamento absoluto */
+}
+.imagem-mao {
+  position: absolute;/*coloca a img num ponto exato usando top e left*/
+  top: 90px;/*posiçao vertical*/
+  left: 150px;/*posiçao horizontal*/
+  width: 150px; /* igual ao .impacto img */
+  margin-top: -108px;/*ajuste fino para subir um pouco mais*/
+  display: block;/*evita ficar grudada no texto*/
+  filter: brightness(0) invert(1); /* para ficar branquinha no fundo escuro */
+  z-index: 10;/*faz a img aparecer em cima de outros elementos*/
+   top: clamp(130px, 12vh, 220px); /* nunca sobe demais nem fica muito baixo */
+
+}
+/*caixa do cadastro*/
+.form-container {
+  background-color: rgba(255, 255, 255, 0.9);/*fundo*/
+  padding: 40px;/* mantém o espaçamento mat e sen interno */
+  margin-top: 100px; /* cria espaço entre essa caixa e o que está acima dela*/
+  border-radius: 12px;/*arredonda os cantinhos*/
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);/*cria uma sombra destacando o fundo*/
+  width: 300px;/*tamanho do quadrado do cadastro*/
+ 
+    order: 2;
+   
+ 
+   
+}
+@media (max-width: 480px) {
+  .tela {
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 0;
+    padding-left: 0;
+    
+   
+  }
+
+  .impacto {
+    font-size: 5vw;
+    text-align: center;
+    padding: 10px;
+    word-wrap: break-word;
+    margin-bottom: 10px;
+  }
+
+  .impacto img {
+    width: 100px;
+    margin-top: 10px;
+  }
+
+  .imagem-mao {
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    margin-top: 0;
+  }
+
+  .form-container {
+    width: 90vw; /* largura proporcional à tela do celular */
+    padding: 20px;
+    margin: 20px auto;
+   
+  }
+
+  footer {
+    position: relative;
+    bottom: auto;
+    padding: 20px 0;
+    font-size: 12px;
+  }
+}
+
+
+@media (min-width: 1400px) {
+  .form-container {
+    margin-top: 160px; /* aumenta mais em telas grandes */
+  }
+}
+@media (max-width: 1024px) {
+  .tela {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    margin-top: 0;
+  }
+
+  .impacto {
+    font-size: 5vw;
+    text-align: center;
+    padding: 0;
+  }
+
+  .form-container {
+    width: 90%;
+    max-width: 340px;
+    margin: 20px auto;
+  }
+
+  .imagem-mao {
+     position: absolute;
+  top: auto;
+  bottom: 400px;
+  left: 50%;
+  transform: translateX(-50%);/*centraliza a mão horizontalmente.*/
+  width: 120px;
+  z-index: 1;/*garante que ela fique atrás ou na frente do que você*/
+  }
+}
+
+/*titulo cadastro*/
+.form-container h2 {
+  text-align: center;/*titulo centralizado*/
+  margin-bottom: 20px;/*folga entre titulo e o texto*/
+  color: #3366cc;
+}
+/*texto e senha*/
+input[type="text"],
+input[type="password"],
+input[type="submit"] {
+  width: 100%;/*largura disp*/
+  padding: 10px;/*adicina espaco*/
+  margin-bottom: 15px;/*espaco entre um campo e outro*/
+  border-radius: 8px;/*arredonda*/
+  border: 1px solid #ccc;/*borda fininha*/
+}
+
+/*botao enviar*/
+input[type="submit"] {
+  background-color: #3366cc;
+  color: white;
+  border: none;/*remove borda*/
+  cursor: pointer;
+}
+
+input[type="submit"]:hover {
+  background-color: #264d99;
+}
+/*links de nav*/
+.links {
+  text-align: center;/*centraliza*/
+  margin-top: 10px;/*espaço acima antes dos links aparecerem*/
+}
+
+.links a {
+  color: #3366cc;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+footer {
+  position: absolute;/*gruda no rodapé*/
+  bottom: 10px;/*fica acima da base da pag*/
+  text-align: center;/*texto centalizado no rodapé*/
+  width: 100%;/*ocupa passarela inteira*/
+  color: white;
+  font-size: 14px;
+}
+
+
+
+
+
+.capa-principal {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('sua-imagem.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 0 20px;
+}
+
+.conteudo-capa {
+  max-width: 600px;
+}
+
+.conteudo-capa h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.conteudo-capa p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.botao-cadastro {
+  background-color: #3366cc;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.botao-cadastro:hover {
+  background-color: #264d99;
+}
